@@ -1,0 +1,463 @@
+
+/* =========================================
+   DRAFT & FOLIO - HEADER + HERO
+========================================= */
+
+/* HEADER BACKGROUND */
+
+.hero-shell {
+  width: 100%;
+  background-color: #fff8ef;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 3.2%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #fff8ef;
+  box-sizing: border-box;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 250px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+}
+
+.main-nav a {
+  position: relative;
+  text-decoration: none;
+  color: #172b4d;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 15px 0;
+  transition: color 0.2s ease;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+  color: #e94b50;
+}
+
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  background: #e94b50;
+}
+
+.collections-link span {
+  font-size: 17px;
+  margin-left: 3px;
+}
+
+/* HEADER ICONS */
+
+.header-icons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.header-icons button {
+  width: 27px;
+  height: 30px;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  position: relative;
+  color: #172b4d;
+  cursor: pointer;
+}
+
+.header-icons svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cart-icon span {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background: #e94b50;
+  color: white;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================================
+   HAMBURGER MENU
+========================================= */
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px 0;
+  background: #172b4d;
+  border-radius: 2px;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1600 / 463;
+  display: flex;
+  align-items: center;
+  padding: 0 15.1%;
+  box-sizing: border-box;
+
+  background-image: url("/images/hero.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.hero-content {
+  width: 50%;
+  max-width: 600px;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-subtitle {
+  margin: 0 0 13px;
+  color: #e94b50;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.hero-content h1 {
+  margin: 0 0 15px;
+  color: #172f53;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4.1vw, 52px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.hero-description {
+  margin: 0 0 22px;
+  color: #292929;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 25px;
+  border-radius: 30px;
+  background: #e94b50;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.hero-button:hover {
+  background: #cf373d;
+}
+
+.hero-button span {
+  font-size: 20px;
+}
+
+.hero-image {
+  display: none;
+}
+
+
+/* =========================================
+   TABLET HEADER + HERO (601px–900px)
+========================================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+  /* HEADER */
+
+  .site-header {
+    min-height: 85px;
+    padding: 12px 4%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .brand img {
+    width: 190px;
+  }
+
+  .header-icons {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 18px;
+  }
+
+  /* TABLET NAVIGATION */
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 8px 0 12px;
+  }
+
+  .main-nav a {
+    font-size: 17px;
+    padding: 8px 0;
+  }
+
+  /* HERO */
+
+  .hero {
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 340px;
+    padding: 45px 7%;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-content {
+    width: 60%;
+    max-width: 520px;
+    padding: 0;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(30px, 4vw, 38px);
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* MOBILE HEADER */
+
+  .site-header {
+    padding: 12px 4%;
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* HAMBURGER LEFT */
+
+  .menu-toggle {
+    display: block;
+    grid-column: 1;
+  }
+
+  /* LOGO */
+
+  .brand {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .brand img {
+    width: 145px;
+  }
+
+  /* HEADER ICONS RIGHT */
+
+  .header-icons {
+    grid-column: 3;
+    justify-self: end;
+    gap: 7px;
+  }
+
+  .header-icons button {
+    width: 24px;
+  }
+
+  .header-icons svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* MOBILE NAVIGATION CLOSED */
+
+  .main-nav {
+    display: none;
+  }
+
+  /* MOBILE NAVIGATION OPEN */
+
+  .main-nav.mobile-open {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+    padding: 10px 15px;
+    background: #fff8ef;
+    border-top: 1px solid #eadfd2;
+    box-sizing: border-box;
+  }
+
+  .main-nav.mobile-open a {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #eadfd2;
+  }
+
+  /* MOBILE HERO */
+
+  .hero {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    display: block;
+    padding: 30px 6% 230px;
+    box-sizing: border-box;
+
+    background-color: #fff8ef;
+    background-image: url("/images/hero.png");
+    background-repeat: no-repeat;
+    background-size: auto 220px;
+    background-position: right bottom;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .hero-subtitle {
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 320px;
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .hero-button {
+    padding: 11px 20px;
+    font-size: 14px;
+  }
+}
+/* EMBOSSED HEADER SEPARATOR */
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(190, 171, 145, 0.35);
+  box-shadow:
+    0 2px 3px rgba(23, 43, 77, 0.05),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.9);
+}

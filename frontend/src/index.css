@@ -227,47 +227,98 @@
   display: none;
 }
 
+
 /* =========================================
-   TABLET RESPONSIVE
+   TABLET HEADER + HERO (601px–900px)
 ========================================= */
 
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
+
+  /* HEADER */
 
   .site-header {
-    height: auto;
-    min-height: 90px;
-    grid-template-columns: 1fr auto;
+    min-height: 85px;
+    padding: 12px 4%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
     gap: 15px;
   }
 
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
   .brand img {
-    width: 210px;
+    width: 190px;
+  }
+
+  .header-icons {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 18px;
+  }
+
+  /* TABLET NAVIGATION */
+
+  .menu-toggle {
+    display: none;
   }
 
   .main-nav {
     grid-column: 1 / -1;
     grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    padding: 10px 0;
-    gap: 20px;
+    gap: 25px;
+    padding: 8px 0 12px;
   }
 
   .main-nav a {
     font-size: 17px;
+    padding: 8px 0;
   }
 
+  /* HERO */
+
   .hero {
-    padding: 30px 5%;
+    width: 100%;
+    aspect-ratio: auto;
+    min-height: 340px;
+    padding: 45px 7%;
+    display: flex;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
   }
 
   .hero-content {
-    width: 55%;
+    width: 60%;
+    max-width: 520px;
+    padding: 0;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
   }
 
   .hero-content h1 {
-    font-size: 36px;
+    font-size: clamp(30px, 4vw, 38px);
+    line-height: 1.2;
   }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
 }
+
 
 /* =========================================
    MOBILE RESPONSIVE
@@ -440,18 +491,21 @@
 
 
 
+
 /* =========================================
    OUR COLLECTIONS - DRAFT & FOLIO
 ========================================= */
 
 .collections {
-  padding: 45px 7%;
+  padding: 55px 7%;
   background:
-    radial-gradient(circle at top left, rgba(233, 75, 80, 0.05), transparent 35%),
+    radial-gradient(
+      circle at top left,
+      rgba(233, 75, 80, 0.06),
+      transparent 35%
+    ),
     #fff8ef;
 }
-
-/* SECTION HEADING */
 
 .collections .section-heading {
   margin-bottom: 40px;
@@ -472,6 +526,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
+  margin: 50px;
 }
 
 /* COLLECTION CARD */
@@ -481,83 +536,126 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #eee3d8;
-  border-radius: 18px;
+  border-radius: 20px;
   background: #ffffff;
   text-decoration: none;
   box-shadow:
-    0 6px 20px rgba(23, 43, 77, 0.07),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+    0 7px 22px rgba(23, 43, 77, 0.07),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .collection-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 15px 32px rgba(23, 43, 77, 0.14);
+  box-shadow: 0 16px 32px rgba(23, 43, 77, 0.13);
 }
 
-/* PROMINENT IMAGE AREA */
+/* ICON BACKGROUND AREA */
 
-/* .collection-image {
-  width: 100%;
-  height: 300px;
-  padding: 15px;
+.collection-icon-area {
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  position: relative;
   overflow: hidden;
-  box-sizing: border-box;
-  background: linear-gradient(
-    135deg,
-    #f8e9dc,
-    #fff8ef,
-    #f3e3d7
-  );
-} */
-
-.collection-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 12px;
-  transition: transform 0.45s ease;
 }
 
-.collection-card:hover .collection-image img {
-  transform: scale(1.05);
+/* Soft decorative reflection */
+
+.collection-icon-area::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -100px;
+  right: -50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  filter: blur(3px);
 }
 
-/* IMAGE PLACEHOLDER */
-
-.collection-placeholder {
-  width: 100%;
-  height: 100%;
+.collection-icon-circle {
+  width: 112px;
+  height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 30% 20%, #ffffff, transparent 45%),
-    linear-gradient(135deg, #f8e5d9, #f2dfd2);
+  border-radius: 32px;
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 12px 25px rgba(23, 43, 77, 0.09),
+    inset 0 2px 5px rgba(255, 255, 255, 0.95);
+  transition: transform 0.35s ease;
 }
 
-.collection-placeholder span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 85px;
-  height: 85px;
-  border-radius: 22px;
-  color: #ffffff;
-  font-size: 36px;
-  background: linear-gradient(
-    135deg,
-    #ff8585,
-    #e94b50,
-    #c82e40
-  );
-  box-shadow: 0 8px 20px rgba(233, 75, 80, 0.22);
+.collection-icon-circle svg {
+  width: 54px;
+  height: 54px;
+  max-width: none;
 }
 
-/* TITLE AND SHOP BUTTON AREA */
+/* ICON COLOURS */
+
+.collection-icon-area.coral {
+  background: linear-gradient(135deg, #fbe2d7, #f6cfc1);
+}
+
+.collection-icon-area.coral svg {
+  color: #d85b50;
+}
+
+.collection-icon-area.olive {
+  background: linear-gradient(135deg, #f2efd9, #e2e5c9);
+}
+
+.collection-icon-area.olive svg {
+  color: #78804b;
+}
+
+.collection-icon-area.blue {
+  background: linear-gradient(135deg, #e5eff8, #cbdfee);
+}
+
+.collection-icon-area.blue svg {
+  color: #47769d;
+}
+
+.collection-icon-area.pink {
+  background: linear-gradient(135deg, #fbe8e8, #f5d1d5);
+}
+
+.collection-icon-area.pink svg {
+  color: #d85b68;
+}
+
+.collection-icon-area.gold {
+  background: linear-gradient(135deg, #f5ecdc, #ead9bd);
+}
+
+.collection-icon-area.gold svg {
+  color: #a77b42;
+}
+
+.collection-icon-area.lavender {
+  background: linear-gradient(135deg, #eee8f7, #dcd0ef);
+}
+
+.collection-icon-area.lavender svg {
+  color: #8063a5;
+}
+
+.collection-card:hover .collection-icon-circle {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* COLLECTION INFORMATION */
 
 .collection-info {
   display: flex;
@@ -565,19 +663,18 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
+  flex: 1;
   padding: 22px 15px 25px;
   text-align: center;
   background: linear-gradient(180deg, #ffffff, #fffaf5);
-  flex: 1;
 }
-
-/* COLLECTION TITLE */
 
 .collection-info h3 {
   margin: 0;
+  min-height: 30px;
   color: #172b4d;
   font-family: Georgia, serif;
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 1.35;
   transition: color 0.3s ease;
@@ -587,7 +684,7 @@
   color: #e94b50;
 }
 
-/* SHOP NOW BUTTON */
+/* SHOP NOW */
 
 .collection-info p {
   display: inline-flex;
@@ -629,18 +726,18 @@
 
 /* TABLET */
 
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
   .collections {
-    padding: 60px 5%;
+    padding: 50px 5%;
   }
 
   .collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
   }
 
-  .collection-image {
-    height: 250px;
+  .collection-icon-area {
+    min-height: 185px;
   }
 }
 
@@ -648,7 +745,7 @@
 
 @media (max-width: 600px) {
   .collections {
-    padding: 45px 5%;
+    padding: 40px 5%;
   }
 
   .collections .section-heading h2 {
@@ -661,34 +758,40 @@
   }
 
   .collection-card {
-    border-radius: 14px;
+    border-radius: 15px;
   }
 
-  .collection-image {
-    height: 190px;
-    padding: 9px;
+  .collection-icon-area {
+    min-height: 135px;
+    padding: 15px;
+  }
+
+  .collection-icon-circle {
+    width: 76px;
+    height: 76px;
+    border-radius: 23px;
+  }
+
+  .collection-icon-circle svg {
+    width: 39px;
+    height: 39px;
   }
 
   .collection-info {
-    gap: 11px;
-    padding: 16px 7px 18px;
+    gap: 10px;
+    padding: 15px 6px 17px;
   }
 
   .collection-info h3 {
     min-height: 40px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.35;
   }
 
   .collection-info p {
-    padding: 9px 13px;
+    gap: 5px;
+    padding: 9px 12px;
     font-size: 11px;
-  }
-
-  .collection-placeholder span {
-    width: 55px;
-    height: 55px;
-    font-size: 25px;
   }
 }
 
@@ -1476,23 +1579,6 @@ svg {
 /* Keep collection card titles aligned */
 .collection-info h3 {
   line-height: 1.35;
-}
-
-/* Tablet layout */
-@media (min-width: 601px) and (max-width: 900px) {
-  .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .main-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .collection-grid,
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Mobile layout */

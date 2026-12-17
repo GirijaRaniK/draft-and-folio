@@ -1,37 +1,41 @@
 
 import brandLogo from "./assets/brand.png";
 import { useState } from "react";
+import { Link, Routes, Route } from "react-router-dom";
+import CollectionPage from "./pages/CollectionPage";
+import ProductDetailsPage from "./pages/ProductDetailsPage";
+import Layout from "./components/Layout";
 
 const collections = [
   {
     title: "Reusable Books",
+    slug: "reusable-books",
     image: "/images/reusable-books.jpeg",
-    icon: "▤",
   },
   {
     title: "Practice Systems",
+    slug: "practice-systems",
     image: "/images/practice-systems.jpeg",
-    icon: "▧",
   },
   {
     title: "Smart OCR Books",
+    slug: "smart-ocr-books",
     image: "/images/smart-ocr-books.jpeg",
-    icon: "⌗",
   },
   {
     title: "Phygital Books",
+    slug: "phygital-books",
     image: "/images/phygital-books.jpeg",
-    icon: "▤",
   },
   {
     title: "Multi-Paper Kits",
+    slug: "multi-paper-kits",
     image: "/images/multi-paper-kits.jpeg",
-    icon: "♧",
   },
   {
     title: "3D Anaglyph Books",
+    slug: "anaglyph-books",
     image: "/images/anaglyph-books.jpeg",
-    icon: "◇",
   },
 ];
 
@@ -62,7 +66,7 @@ const products = [
   },
 ];
 
-function App() {
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollToSection = (sectionId) => {
     document.getElementById(sectionId)?.scrollIntoView({
@@ -72,7 +76,7 @@ function App() {
     setMenuOpen(false);
   };
   return (
-    <div className="website">
+    <>
 
       {/* HEADER + HERO BACKGROUND */}
       <div className="hero-shell">
@@ -228,8 +232,8 @@ function App() {
 
         <div className="collection-grid">
           {collections.map((item) => (
-            <a
-              href="#products"
+            <Link
+              to={`/collections/${item.slug}`}
               className="collection-card"
               key={item.title}
             >
@@ -260,7 +264,7 @@ function App() {
                 </p>
               </div>
 
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -375,7 +379,7 @@ function App() {
 
       </section>
 
-      {/* FOOTER */}
+      {/* FOOTER
       <footer className="footer" id="contact">
 
         <div className="footer-main">
@@ -426,10 +430,45 @@ function App() {
           </p>
         </div>
 
-      </footer>
+      </footer> */}
 
-    </div>
+    </>
   );
 }
 
-export default App;
+
+export default function App() {
+  return (
+    <Routes>
+
+      <Route
+        path="/"
+        element={
+          <Layout headerInsideContent={true}>
+            <HomePage />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/collections/:category"
+        element={
+          <Layout>
+            <CollectionPage />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/products/:productId"
+        element={
+          <Layout>
+            <ProductDetailsPage />
+          </Layout>
+        }
+      />
+
+    </Routes>
+  );
+}
+
