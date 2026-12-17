@@ -44,25 +44,25 @@ const products = [
     name: "Premium Reusable Notebook",
     price: "₹499",
     oldPrice: "₹699",
-    image: "/images/product-notebook.jpg",
+    image: "/images/premium-reusable-book.png",
   },
   {
     name: "Smart OCR Notebook",
     price: "₹699",
     oldPrice: "₹899",
-    image: "/images/product-ocr.jpg",
+    image: "/images/ocr-book.png",
   },
   {
     name: "Daily Practice Book",
     price: "₹399",
     oldPrice: "₹599",
-    image: "/images/product-practice.jpg",
+    image: "/images/practice-book.png",
   },
   {
     name: "Creative Paper Kit",
     price: "₹299",
     oldPrice: "₹399",
-    image: "/images/product-kit.jpg",
+    image: "/images/creative-paper-kit.png",
   },
 ];
 
@@ -193,9 +193,9 @@ function HomePage() {
         <section className="hero">
           <div className="hero-content">
 
-            <p className="hero-subtitle">
+            {/* <p className="hero-subtitle">
               THINK · CONNECT · CREATE
-            </p>
+            </p> */}
 
             <h1>
               Ideas Begin on Paper.
