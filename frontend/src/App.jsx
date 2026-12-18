@@ -10,7 +10,7 @@ const collections = [
   {
     title: "Reusable Books",
     slug: "reusable-books",
-    image: "/images/reusable-books.jpeg",
+    image: "/images/reusable-books1.png",
   },
   {
     title: "Practice Systems",

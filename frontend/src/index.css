@@ -567,39 +567,33 @@
 /* COLLECTION CARD */
 
 .collection-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  width: 100%;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 18px;
-  background: #fffaf5;
+  background: #fffaf4;
   text-decoration: none;
-  box-shadow:
-    0 8px 20px rgba(5, 12, 34, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .collection-card:hover {
-  transform: translateY(-8px);
-  box-shadow:
-    0 20px 38px rgba(5, 12, 34, 0.32),
-    0 0 22px rgba(242, 201, 184, 0.20);
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
 }
+
 
 /* IMAGE WRAPPER - IMPORTANT */
 
 .collection-image {
   width: 100%;
-  height: 260px;
-  flex-shrink: 0;
+  height: 250px;
+  padding: 0;
+  margin: 0;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #ead9c5;
+  background: #f5e9dc;
 }
 
 .collection-image img {
@@ -608,13 +602,12 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.45s ease;
+  transition: transform 0.4s ease;
 }
 
 .collection-card:hover .collection-image img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
-
 
 
 /* PLACEHOLDER */
@@ -639,12 +632,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  flex: 1;
-  min-height: 112px;
-  padding: 18px 12px;
+  gap: 14px;
+  width: 100%;
+  min-height: 115px;
+  padding: 15px;
   text-align: center;
-  background: linear-gradient(180deg, #ffffff, #fff5ed);
+  background: linear-gradient(180deg, #ffffff, #fff5eb);
 }
 
 .collection-info h3 {
@@ -653,8 +646,6 @@
   font-family: Georgia, serif;
   font-size: 19px;
   font-weight: 700;
-  line-height: 1.4;
-  transition: color 0.25s ease;
 }
 
 .collection-card:hover .collection-info h3 {
@@ -666,20 +657,15 @@
 .collection-info p {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 9px;
   margin: 0;
-  padding: 10px 23px;
+  padding: 11px 24px;
   border-radius: 7px;
-  background: linear-gradient(135deg, #ff7777, #e94b50 55%, #cf3547);
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
+  background: linear-gradient(135deg, #ff7778, #e94b50, #cb303c);
+  color: white;
+  font-size: 16px;
   font-weight: 700;
-  box-shadow:
-    0 5px 12px rgba(233, 75, 80, 0.25),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
-  transition: all 0.3s ease;
+  box-shadow: 0 5px 12px rgba(233, 75, 80, 0.25);
 }
 
 .collection-info p span {
@@ -698,6 +684,7 @@
 /* TABLET */
 
 @media (min-width: 601px) and (max-width: 900px) {
+  
   .collections {
     padding: 65px 5%;
   }
@@ -708,7 +695,7 @@
   }
 
   .collection-image {
-    height: 230px;
+    height: 220px;
   }
 }
 
@@ -736,14 +723,14 @@
     border-radius: 13px;
   }
 
-  .collection-image {
+   .collection-image {
     height: 155px;
   }
 
   .collection-info {
-    gap: 11px;
     min-height: 95px;
-    padding: 13px 7px;
+    padding: 12px 6px;
+    gap: 10px;
   }
 
   .collection-info h3 {
@@ -751,12 +738,38 @@
   }
 
   .collection-info p {
-    padding: 9px 11px;
+    padding: 9px 12px;
     font-size: 11px;
   }
 }
 
+/* =========================================
+   COLLECTION CARD - PASTEL BACKGROUNDS
+   ========================================= */
 
+.collections .collection-card:nth-child(6n + 1) .collection-info {
+  background: #e4f2ff; /* Light blue */
+}
+
+.collections .collection-card:nth-child(6n + 2) .collection-info {
+  background: #fff0df; /* Light orange */
+}
+
+.collections .collection-card:nth-child(6n + 3) .collection-info {
+  background: #e5f4e8; /* Light green */
+}
+
+.collections .collection-card:nth-child(6n + 4) .collection-info {
+  background: #eee8ff; /* Light lavender */
+}
+
+.collections .collection-card:nth-child(6n + 5) .collection-info {
+  background: #fff5cf; /* Light yellow */
+}
+
+.collections .collection-card:nth-child(6n + 6) .collection-info {
+  background: #ffe8ed; /* Light pink */
+}
 /* =========================================
    BENEFITS
 ========================================= */

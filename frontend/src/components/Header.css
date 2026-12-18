@@ -38,8 +38,8 @@
 }
 
 .brand img {
-  width: 215px;
-  height: auto;
+  width: auto;
+  height: 95px;
   display: block;
   object-fit: contain;
 }
