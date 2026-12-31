@@ -6,7 +6,7 @@ import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import dotenv from "dotenv";
 import pool from "./db.js";
-import authRoutes from "./routes/authRoutes.js";
+import authRoutes from "../routes/authRoutes.js";
 
 dotenv.config();
 
