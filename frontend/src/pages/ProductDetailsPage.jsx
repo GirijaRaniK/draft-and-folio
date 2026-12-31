@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./ProductDetailsPage.css";
+import { Truck, ShieldCheck, RefreshCw } from "lucide-react";
 
 // const product = {
 //   name: "Premium Reusable Notebook",
@@ -135,17 +136,17 @@ function ProductDetailsPage() {
           <div className="product-trust-section">
 
             <div className="trust-item">
-              <span className="trust-icon">🚚</span>
+              <Truck className="trust-icon" />
               <span>Fast Delivery</span>
             </div>
 
             <div className="trust-item">
-              <span className="trust-icon">🔒</span>
+              <ShieldCheck className="trust-icon" />
               <span>Secure Payments</span>
             </div>
 
             <div className="trust-item">
-              <span className="trust-icon">↩</span>
+              <RefreshCw className="trust-icon" />
               <span>Easy Returns</span>
             </div>
 
@@ -177,6 +178,7 @@ function ProductDetailsPage() {
           />
         </div>
       )}
+      
     </main>
   );
 }

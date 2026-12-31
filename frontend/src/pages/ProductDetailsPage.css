@@ -357,8 +357,13 @@
 }
 
 .trust-icon {
-  font-size: 19px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #e94b50;
+  stroke-width: 1.8;
 }
+
 
 @media (max-width: 600px) {
   .product-trust-section {
