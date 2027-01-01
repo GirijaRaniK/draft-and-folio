@@ -5,6 +5,7 @@ import { Link, Routes, Route } from "react-router-dom";
 import CollectionPage from "./pages/CollectionPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import Layout from "./components/Layout";
+import RegisterPage from "./pages/RegisterPage";
 
 const collections = [
   {
@@ -464,6 +465,15 @@ export default function App() {
         element={
           <Layout>
             <ProductDetailsPage />
+          </Layout>
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          <Layout>
+            <RegisterPage />
           </Layout>
         }
       />
