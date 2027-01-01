@@ -1,11 +1,12 @@
-
 import brandLogo from "./assets/brand.png";
 import { useState } from "react";
 import { Link, Routes, Route } from "react-router-dom";
+
 import CollectionPage from "./pages/CollectionPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
-import Layout from "./components/Layout";
 import RegisterPage from "./pages/RegisterPage";
+import Layout from "./components/Layout";
+import LoginPage from "./pages/LoginPage";
 
 const collections = [
   {
@@ -69,6 +70,7 @@ const products = [
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+
   const scrollToSection = (sectionId) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: "smooth",
@@ -76,17 +78,12 @@ function HomePage() {
 
     setMenuOpen(false);
   };
+
   return (
     <>
-
-      {/* HEADER + HERO BACKGROUND */}
       <div className="hero-shell">
-
-
-        {/* HEADER */}
         <header className="site-header">
 
-          {/* MOBILE MENU BUTTON */}
           <button
             className="menu-toggle"
             aria-label="Toggle navigation"
@@ -98,12 +95,9 @@ function HomePage() {
             <span></span>
           </button>
 
-          {/* LOGO */}
-          <a href="/" className="brand">
+          <Link to="/" className="brand">
             <img src={brandLogo} alt="Draft & Folio" />
-          </a>
-
-          {/* NAVIGATION */}
+          </Link>
 
           <nav className={`main-nav ${menuOpen ? "mobile-open" : ""}`}>
             <a
@@ -160,9 +154,7 @@ function HomePage() {
             </a>
           </nav>
 
-          {/* HEADER ICONS */}
           <div className="header-icons">
-
             <button aria-label="Search">
               <svg viewBox="0 0 24 24">
                 <circle cx="10.8" cy="10.8" r="6.5" />
@@ -185,19 +177,11 @@ function HomePage() {
               </svg>
               <span>0</span>
             </button>
-
           </div>
         </header>
 
-
-        {/* HERO */}
         <section className="hero">
           <div className="hero-content">
-
-            {/* <p className="hero-subtitle">
-              THINK · CONNECT · CREATE
-            </p> */}
-
             <h1>
               Ideas Begin on Paper.
               <br />
@@ -216,18 +200,16 @@ function HomePage() {
             >
               Explore Collections <span>→</span>
             </button>
-
           </div>
         </section>
-
       </div>
 
-      {/* COLLECTIONS */}
       <section className="collections section" id="collections">
-
         <div className="section-heading">
           <span></span>
-          <h2>Our <strong>Collections</strong></h2>
+          <h2>
+            Our <strong>Collections</strong>
+          </h2>
           <span></span>
         </div>
 
@@ -238,42 +220,28 @@ function HomePage() {
               className="collection-card"
               key={item.title}
             >
-              {/* COLLECTION IMAGE */}
               <div className="collection-image">
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="collection-placeholder">
-                    <span>{item.icon}</span>
-                  </div>
-
-                )}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
               </div>
 
-              {/* COLLECTION NAME */}
               <div className="collection-info">
                 <h3>{item.title}</h3>
-
                 <p>
                   Shop Now <span>→</span>
                 </p>
               </div>
-
             </Link>
           ))}
         </div>
-
       </section>
 
-      {/* BENEFITS */}
       <section className="benefits">
-
         <div className="benefit">
           <span className="benefit-icon">♧</span>
           <div>
@@ -305,22 +273,20 @@ function HomePage() {
             <p>Hassle-Free Returns</p>
           </div>
         </div>
-
       </section>
 
-      {/* FEATURED PRODUCTS */}
       <section className="featured section" id="products">
-
         <div className="section-heading">
           <span></span>
-          <h2>Featured <strong>Products</strong></h2>
+          <h2>
+            Featured <strong>Products</strong>
+          </h2>
           <span></span>
         </div>
 
         <div className="product-grid">
           {products.map((product) => (
             <article className="product-card" key={product.name}>
-
               <div className="product-image">
                 <img
                   src={product.image}
@@ -347,19 +313,14 @@ function HomePage() {
                   🛒 Add to Cart
                 </button>
               </div>
-
             </article>
           ))}
         </div>
-
       </section>
 
-      {/* NEWSLETTER */}
       <section className="newsletter" id="about">
-
         <div className="newsletter-text">
           <span className="newsletter-icon">✉</span>
-
           <div>
             <h2>Stay Inspired</h2>
             <p>Get the latest collections, offers and creative ideas.</p>
@@ -377,71 +338,14 @@ function HomePage() {
           />
           <button type="submit">Subscribe</button>
         </form>
-
       </section>
-
-      {/* FOOTER
-      <footer className="footer" id="contact">
-
-        <div className="footer-main">
-
-          <div className="footer-brand">
-            <img src={brandLogo} alt="Draft & Folio" />
-            <p>THINK · CONNECT · CREATE</p>
-          </div>
-
-          <div className="footer-column">
-            <h3>Quick Links</h3>
-            <a href="/">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#collections">Collections</a>
-            <a href="#contact">Contact</a>
-          </div>
-
-          <div className="footer-column">
-            <h3>Customer Care</h3>
-            <a href="#contact">FAQs</a>
-            <a href="#contact">Shipping Policy</a>
-            <a href="#contact">Return Policy</a>
-            <a href="#contact">Track Order</a>
-          </div>
-
-          <div className="footer-column">
-            <h3>Follow Us</h3>
-            <div className="social-links">
-              <a href="#contact">f</a>
-              <a href="#contact">◎</a>
-              <a href="#contact">▶</a>
-              <a href="#contact">p</a>
-            </div>
-          </div>
-
-          <div className="footer-tagline">
-            <p>More than stationery...</p>
-            <p>A smarter way to create.</p>
-            <span></span>
-          </div>
-
-        </div>
-
-        <div className="footer-bottom">
-          <p>© 2026 Draft & Folio. All rights reserved.</p>
-          <p>
-            Designed with <span>♥</span> for learners, creators and dreamers.
-          </p>
-        </div>
-
-      </footer> */}
-
     </>
   );
 }
 
-
 export default function App() {
   return (
     <Routes>
-
       <Route
         path="/"
         element={
@@ -478,7 +382,15 @@ export default function App() {
         }
       />
 
+      <Route
+        path="/login"
+        element={
+          <Layout>
+            <LoginPage />
+          </Layout>
+        }
+      />
+
     </Routes>
   );
 }
-

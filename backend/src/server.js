@@ -16,8 +16,6 @@ const PORT = process.env.PORT || 5000;
 // Security headers
 app.use(helmet());
 
-app.use("/api/auth", authRoutes);
-
 // Allow frontend communication
 app.use(
   cors({
@@ -44,6 +42,9 @@ app.use(
   })
 );
 
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 // Test route
 app.get("/", (req, res) => {
   res.send("Draft & Folio Backend is running!");
@@ -57,6 +58,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Database test
 app.get("/api/db-test", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");

@@ -11,6 +11,10 @@ function RegisterPage() {
     confirm_password: "",
   });
 
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -20,23 +24,92 @@ function RegisterPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Registration details:", formData);
+
+    setMessage("");
+    setMessageType("");
+
+    // Validate password
+    if (formData.password.length < 8) {
+      setMessage("Password must contain at least 8 characters.");
+      setMessageType("error");
+      return;
+    }
+
+    // Validate confirm password
+    if (formData.password !== formData.confirm_password) {
+      setMessage("Passwords do not match.");
+      setMessageType("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+      if (!API_BASE_URL) {
+        throw new Error("API URL is not configured.");
+      }
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/auth/register`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            full_name: formData.full_name,
+            email: formData.email,
+            mobile_no: formData.mobile_no,
+            password: formData.password,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Registration failed. Please try again."
+        );
+      }
+
+      setMessage(result.message || "Registration successful!");
+      setMessageType("success");
+
+      setFormData({
+        full_name: "",
+        email: "",
+        mobile_no: "",
+        password: "",
+        confirm_password: "",
+      });
+
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      setMessage(
+        error.message || "Unable to connect to the server."
+      );
+      setMessageType("error");
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <section className="register-page">
-
       <div className="register-overlay">
-
         <div className="register-container">
 
           <div className="register-heading">
             <h2>Create Your Account</h2>
-            <p>
-              Your creative journey starts here.
-            </p>
+            <p>Your creative journey starts here.</p>
           </div>
 
           <form onSubmit={handleSubmit}>
@@ -85,6 +158,7 @@ function RegisterPage() {
                 placeholder="Create a password"
                 value={formData.password}
                 onChange={handleChange}
+                minLength={8}
                 required
               />
             </div>
@@ -101,8 +175,14 @@ function RegisterPage() {
               />
             </div>
 
-            <button type="submit">
-              Create Account
+            {message && (
+              <p className={`register-message ${messageType}`}>
+                {message}
+              </p>
+            )}
+
+            <button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Creating Account..." : "Create Account"}
             </button>
 
           </form>
@@ -113,9 +193,7 @@ function RegisterPage() {
           </div>
 
         </div>
-
       </div>
-
     </section>
   );
 }

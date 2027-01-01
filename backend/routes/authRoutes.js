@@ -67,4 +67,71 @@ router.post("/register", async (req, res) => {
   }
 });
 
+// Customer Login API
+router.post("/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Validate required fields
+    if (!email || !password) {
+      return res.status(400).json({
+        status: "error",
+        message: "Email and password are required.",
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    // Find customer in database
+    const result = await pool.query(
+      `SELECT id, full_name, email, mobile_no, password_hash
+       FROM users
+       WHERE email = $1`,
+      [normalizedEmail]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({
+        status: "error",
+        message: "Invalid email or password.",
+      });
+    }
+
+    const user = result.rows[0];
+
+    // Verify password
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      user.password_hash
+    );
+
+    if (!isPasswordValid) {
+      return res.status(401).json({
+        status: "error",
+        message: "Invalid email or password.",
+      });
+    }
+
+    // Successful login
+    return res.status(200).json({
+      status: "success",
+      message: "Login successful!",
+      user: {
+        id: user.id,
+        full_name: user.full_name,
+        email: user.email,
+        mobile_no: user.mobile_no,
+      },
+    });
+
+  } catch (error) {
+    console.error("Login error:", error);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Login failed. Please try again.",
+    });
+  }
+});
+
 export default router;
