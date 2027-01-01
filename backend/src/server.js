@@ -4,11 +4,10 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
-import dotenv from "dotenv";
+import "dotenv/config";
 import pool from "./db.js";
 import authRoutes from "../routes/authRoutes.js";
 
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,7 +18,7 @@ app.use(helmet());
 // Allow frontend communication
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
     credentials: true,
   })
 );

@@ -1,13 +1,13 @@
-import brandLogo from "./assets/brand.png";
-import { useState } from "react";
+
 import { Link, Routes, Route } from "react-router-dom";
 
 import CollectionPage from "./pages/CollectionPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import RegisterPage from "./pages/RegisterPage";
-import Layout from "./components/Layout";
 import LoginPage from "./pages/LoginPage";
+import Layout from "./components/Layout";
 
+// COLLECTIONS
 const collections = [
   {
     title: "Reusable Books",
@@ -41,6 +41,7 @@ const collections = [
   },
 ];
 
+// FEATURED PRODUCTS
 const products = [
   {
     name: "Premium Reusable Notebook",
@@ -68,120 +69,28 @@ const products = [
   },
 ];
 
+// =========================================
+// HOME PAGE
+// =========================================
+
 function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
 
   const scrollToSection = (sectionId) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: "smooth",
     });
-
-    setMenuOpen(false);
   };
 
   return (
     <>
+
+      {/* HERO SECTION */}
       <div className="hero-shell">
-        <header className="site-header">
-
-          <button
-            className="menu-toggle"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <Link to="/" className="brand">
-            <img src={brandLogo} alt="Draft & Folio" />
-          </Link>
-
-          <nav className={`main-nav ${menuOpen ? "mobile-open" : ""}`}>
-            <a
-              className="active"
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-                setMenuOpen(false);
-              }}
-            >
-              Home
-            </a>
-
-            <a
-              href="#about"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("about");
-              }}
-            >
-              About Us
-            </a>
-
-            <a
-              href="#collections"
-              className="collections-link"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("collections");
-              }}
-            >
-              Collections
-            </a>
-
-            <a
-              href="#blog"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("blog");
-              }}
-            >
-              Blog
-            </a>
-
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection("contact");
-              }}
-            >
-              Contact
-            </a>
-          </nav>
-
-          <div className="header-icons">
-            <button aria-label="Search">
-              <svg viewBox="0 0 24 24">
-                <circle cx="10.8" cy="10.8" r="6.5" />
-                <path d="m16 16 5 5" />
-              </svg>
-            </button>
-
-            <button aria-label="Account">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="7.5" r="4" />
-                <path d="M4 21c0-4.2 3.5-7 8-7s8 2.8 8 7" />
-              </svg>
-            </button>
-
-            <button className="cart-icon" aria-label="Shopping cart">
-              <svg viewBox="0 0 24 24">
-                <path d="M2 3h2l2.5 12h12l3-9H5" />
-                <circle cx="9" cy="20" r="1.5" />
-                <circle cx="18" cy="20" r="1.5" />
-              </svg>
-              <span>0</span>
-            </button>
-          </div>
-        </header>
 
         <section className="hero">
+
           <div className="hero-content">
+
             <h1>
               Ideas Begin on Paper.
               <br />
@@ -200,11 +109,16 @@ function HomePage() {
             >
               Explore Collections <span>→</span>
             </button>
+
           </div>
+
         </section>
+
       </div>
 
+      {/* COLLECTIONS */}
       <section className="collections section" id="collections">
+
         <div className="section-heading">
           <span></span>
           <h2>
@@ -214,12 +128,14 @@ function HomePage() {
         </div>
 
         <div className="collection-grid">
+
           {collections.map((item) => (
             <Link
               to={`/collections/${item.slug}`}
               className="collection-card"
               key={item.title}
             >
+
               <div className="collection-image">
                 <img
                   src={item.image}
@@ -236,12 +152,17 @@ function HomePage() {
                   Shop Now <span>→</span>
                 </p>
               </div>
+
             </Link>
           ))}
+
         </div>
+
       </section>
 
+      {/* BENEFITS */}
       <section className="benefits">
+
         <div className="benefit">
           <span className="benefit-icon">♧</span>
           <div>
@@ -273,9 +194,12 @@ function HomePage() {
             <p>Hassle-Free Returns</p>
           </div>
         </div>
+
       </section>
 
+      {/* FEATURED PRODUCTS */}
       <section className="featured section" id="products">
+
         <div className="section-heading">
           <span></span>
           <h2>
@@ -285,9 +209,12 @@ function HomePage() {
         </div>
 
         <div className="product-grid">
+
           {products.map((product) => (
             <article className="product-card" key={product.name}>
+
               <div className="product-image">
+
                 <img
                   src={product.image}
                   alt={product.name}
@@ -296,12 +223,17 @@ function HomePage() {
                   }}
                 />
 
-                <button className="wishlist" aria-label="Add to wishlist">
+                <button
+                  className="wishlist"
+                  aria-label="Add to wishlist"
+                >
                   ♡
                 </button>
+
               </div>
 
               <div className="product-info">
+
                 <h3>{product.name}</h3>
 
                 <div className="product-price">
@@ -312,49 +244,76 @@ function HomePage() {
                 <button className="add-cart">
                   🛒 Add to Cart
                 </button>
+
               </div>
+
             </article>
           ))}
+
         </div>
+
       </section>
 
+      {/* NEWSLETTER */}
       <section className="newsletter" id="about">
+
         <div className="newsletter-text">
+
           <span className="newsletter-icon">✉</span>
+
           <div>
             <h2>Stay Inspired</h2>
-            <p>Get the latest collections, offers and creative ideas.</p>
+            <p>
+              Get the latest collections, offers and creative ideas.
+            </p>
           </div>
+
         </div>
 
         <form
           className="newsletter-form"
           onSubmit={(e) => e.preventDefault()}
         >
+
           <input
             type="email"
             placeholder="Enter your email address"
             required
           />
-          <button type="submit">Subscribe</button>
+
+          <button type="submit">
+            Subscribe
+          </button>
+
         </form>
+
       </section>
+
     </>
   );
 }
 
+// =========================================
+// MAIN APP ROUTES
+// =========================================
+
 export default function App() {
+
   return (
+
     <Routes>
+
+      {/* HOME */}
       <Route
         path="/"
         element={
-          <Layout headerInsideContent={true}>
+          <Layout>
             <HomePage />
           </Layout>
         }
       />
 
+      {/* COLLECTIONS */}
       <Route
         path="/collections/:category"
         element={
@@ -364,6 +323,7 @@ export default function App() {
         }
       />
 
+      {/* PRODUCT DETAILS */}
       <Route
         path="/products/:productId"
         element={
@@ -373,6 +333,7 @@ export default function App() {
         }
       />
 
+      {/* REGISTER */}
       <Route
         path="/register"
         element={
@@ -382,6 +343,7 @@ export default function App() {
         }
       />
 
+      {/* LOGIN */}
       <Route
         path="/login"
         element={
@@ -392,5 +354,6 @@ export default function App() {
       />
 
     </Routes>
+
   );
 }

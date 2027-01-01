@@ -92,7 +92,9 @@
   margin-left: 3px;
 }
 
-/* HEADER ICONS */
+/* =========================================
+   HEADER ICONS
+========================================= */
 
 .header-icons {
   justify-self: end;
@@ -101,27 +103,37 @@
   gap: 19px;
 }
 
-.header-icons button {
+/* Buttons and Login Link */
+
+.header-icons button,
+.header-icons a {
   width: 34px;
   height: 34px;
   padding: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   border: 1px solid transparent;
   border-radius: 50%;
   background: transparent;
   position: relative;
   color: #263b59;
   cursor: pointer;
+  text-decoration: none;
   transition: all 0.25s ease;
 }
 
-.header-icons button:hover {
+/* Icon Hover */
+
+.header-icons button:hover,
+.header-icons a:hover {
   color: #e94b50;
   background: #f8e7df;
   border-color: #f2c9b8;
 }
+
+/* SVG ICONS */
 
 .header-icons svg {
   width: 20px;
@@ -131,7 +143,10 @@
   stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  display: block;
 }
+
+/* CART COUNT */
 
 .cart-icon span {
   position: absolute;
@@ -149,7 +164,9 @@
   font-size: 10px;
 }
 
-/* HAMBURGER */
+/* =========================================
+   HAMBURGER
+========================================= */
 
 .menu-toggle {
   display: none;
@@ -261,8 +278,6 @@
 
 @media (min-width: 601px) and (max-width: 900px) {
 
-  /* HEADER */
-
   .site-header {
     min-height: 82px;
     padding: 12px 4%;
@@ -359,7 +374,10 @@
     gap: 4px;
   }
 
-  .header-icons button {
+  /* Mobile buttons and Login link */
+
+  .header-icons button,
+  .header-icons a {
     width: 30px;
     height: 30px;
   }

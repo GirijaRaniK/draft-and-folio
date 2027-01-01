@@ -23,6 +23,7 @@ function Header() {
   return (
     <header className="site-header">
 
+      {/* MOBILE MENU BUTTON */}
       <button
         className="menu-toggle"
         aria-label="Toggle navigation"
@@ -34,11 +35,14 @@ function Header() {
         <span></span>
       </button>
 
-      <Link to="/" className="brand">
+      {/* BRAND LOGO */}
+      <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
         <img src={brandLogo} alt="Draft & Folio" />
       </Link>
 
+      {/* NAVIGATION */}
       <nav className={`main-nav ${menuOpen ? "mobile-open" : ""}`}>
+
         <Link
           className="active"
           to="/"
@@ -47,50 +51,68 @@ function Header() {
           Home
         </Link>
 
-        <a href="/#about" onClick={(e) => {
-          e.preventDefault();
-          scrollToSection("about");
-        }}>
+        <a
+          href="/#about"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("about");
+          }}
+        >
           About Us
         </a>
 
-        <a href="/#collections" onClick={(e) => {
-          e.preventDefault();
-          scrollToSection("collections");
-        }}>
+        <a
+          href="/#collections"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("collections");
+          }}
+        >
           Collections
         </a>
 
-        <a href="/#blog" onClick={(e) => {
-          e.preventDefault();
-          scrollToSection("blog");
-        }}>
+        <a
+          href="/#blog"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("blog");
+          }}
+        >
           Blog
         </a>
 
-        <a href="/#contact" onClick={(e) => {
-          e.preventDefault();
-          scrollToSection("contact");
-        }}>
+        <a
+          href="/#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("contact");
+          }}
+        >
           Contact
         </a>
+
       </nav>
 
+      {/* HEADER ICONS */}
       <div className="header-icons">
-        <button aria-label="Search">
+
+        {/* SEARCH */}
+        <button aria-label="Search" title="Search">
           <svg viewBox="0 0 24 24">
             <circle cx="10.8" cy="10.8" r="6.5" />
             <path d="m16 16 5 5" />
           </svg>
         </button>
 
-        <button aria-label="Account">
+        {/* LOGIN */}
+        <Link to="/login" aria-label="Login" title="Login">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="7.5" r="4" />
             <path d="M4 21c0-4.2 3.5-7 8-7s8 2.8 8 7" />
           </svg>
-        </button>
+        </Link>
 
+        {/* SHOPPING CART */}
         <button className="cart-icon" aria-label="Shopping cart">
           <svg viewBox="0 0 24 24">
             <path d="M2 3h2l2.5 12h12l3-9H5" />
@@ -99,6 +121,7 @@ function Header() {
           </svg>
           <span>0</span>
         </button>
+
       </div>
 
     </header>
