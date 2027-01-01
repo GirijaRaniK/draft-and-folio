@@ -1,7 +1,8 @@
 
 import express from "express";
 import bcrypt from "bcryptjs";
-import pool from "../src/db.js"
+import jwt from "jsonwebtoken";
+import pool from "../src/db.js";
 
 const router = express.Router();
 
@@ -10,7 +11,6 @@ router.post("/register", async (req, res) => {
   try {
     const { full_name, email, mobile_no, password } = req.body;
 
-    // Validate required fields
     if (!full_name || !email || !mobile_no || !password) {
       return res.status(400).json({
         status: "error",
@@ -26,11 +26,8 @@ router.post("/register", async (req, res) => {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
-
-    // Hash password before storing it
     const passwordHash = await bcrypt.hash(password, 12);
 
-    // Insert customer into Neon database
     const result = await pool.query(
       `INSERT INTO users
        (full_name, email, mobile_no, password_hash)
@@ -72,7 +69,6 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Validate required fields
     if (!email || !password) {
       return res.status(400).json({
         status: "error",
@@ -82,7 +78,6 @@ router.post("/login", async (req, res) => {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Find customer in database
     const result = await pool.query(
       `SELECT id, full_name, email, mobile_no, password_hash
        FROM users
@@ -99,7 +94,6 @@ router.post("/login", async (req, res) => {
 
     const user = result.rows[0];
 
-    // Verify password
     const isPasswordValid = await bcrypt.compare(
       password,
       user.password_hash
@@ -112,7 +106,32 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    // Successful login
+    // Create JWT token
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is not configured.");
+    }
+
+    const token = jwt.sign(
+      {
+        userId: user.id,
+        email: user.email,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1d",
+      }
+    );
+
+    // Store JWT in HTTP-only cookie
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite:
+        process.env.NODE_ENV === "production" ? "none" : "lax",
+      maxAge: 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
     return res.status(200).json({
       status: "success",
       message: "Login successful!",
@@ -132,6 +151,64 @@ router.post("/login", async (req, res) => {
       message: "Login failed. Please try again.",
     });
   }
+});
+
+// Check whether customer is logged in
+router.get("/me", async (req, res) => {
+  try {
+    const token = req.cookies?.token;
+
+    if (!token) {
+      return res.status(401).json({
+        status: "error",
+        message: "Please login to continue.",
+      });
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    const result = await pool.query(
+      `SELECT id, full_name, email, mobile_no
+       FROM users
+       WHERE id = $1`,
+      [decoded.userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(401).json({
+        status: "error",
+        message: "User account not found.",
+      });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      loggedIn: true,
+      user: result.rows[0],
+    });
+
+  } catch (error) {
+    return res.status(401).json({
+      status: "error",
+      message: "Session expired. Please login again.",
+    });
+  }
+});
+
+// Customer Logout API
+router.post("/logout", (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite:
+      process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/",
+  });
+
+  return res.status(200).json({
+    status: "success",
+    message: "Logged out successfully.",
+  });
 });
 
 export default router;

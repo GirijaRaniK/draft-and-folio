@@ -1,16 +1,18 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "./LoginPage.css";
 
 function LoginPage() {
+  const navigate = useNavigate();
+  const { setUser } = useAuth();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
 
-  const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
@@ -24,9 +26,6 @@ function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    setMessage("");
-    setMessageType("");
     setIsSubmitting(true);
 
     try {
@@ -51,26 +50,25 @@ function LoginPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Login failed. Please try again."
-        );
+        alert(result.message || "Login failed. Please try again.");
+        return;
       }
 
-      setMessage(result.message || "Login successful!");
-      setMessageType("success");
+      // Update global authentication state
+      setUser(result.user);
+
+      alert("Login Successful!");
 
       setFormData({
         email: "",
         password: "",
       });
 
+      navigate("/dashboard");
+
     } catch (error) {
       console.error("Login error:", error);
-
-      setMessage(
-        error.message || "Unable to connect to the server."
-      );
-      setMessageType("error");
+      alert(error.message || "Unable to connect to the server.");
 
     } finally {
       setIsSubmitting(false);
@@ -112,12 +110,6 @@ function LoginPage() {
                 required
               />
             </div>
-
-            {message && (
-              <p className={`login-message ${messageType}`}>
-                {message}
-              </p>
-            )}
 
             <button type="submit" disabled={isSubmitting}>
               {isSubmitting ? "Signing In..." : "Login"}

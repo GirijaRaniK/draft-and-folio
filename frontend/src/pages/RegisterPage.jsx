@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./RegisterPage.css";
 
 function RegisterPage() {
@@ -10,7 +11,7 @@ function RegisterPage() {
     password: "",
     confirm_password: "",
   });
-
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -73,13 +74,11 @@ function RegisterPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Registration failed. Please try again."
-        );
+        alert(result.message || "Registration failed. Please try again.");
+        return;
       }
 
-      setMessage(result.message || "Registration successful!");
-      setMessageType("success");
+      alert("Registration Successful! Please login to continue.");
 
       setFormData({
         full_name: "",
@@ -89,13 +88,12 @@ function RegisterPage() {
         confirm_password: "",
       });
 
+      navigate("/login");
+
     } catch (error) {
       console.error("Registration error:", error);
 
-      setMessage(
-        error.message || "Unable to connect to the server."
-      );
-      setMessageType("error");
+      alert(error.message || "Unable to connect to the server.");
 
     } finally {
       setIsSubmitting(false);

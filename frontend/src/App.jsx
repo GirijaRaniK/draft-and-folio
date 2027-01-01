@@ -1,4 +1,6 @@
-
+import { Navigate } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import Dashboard from "./pages/dashboard/Dashboard";
 import { Link, Routes, Route } from "react-router-dom";
 
 import CollectionPage from "./pages/CollectionPage";
@@ -68,6 +70,21 @@ const products = [
     image: "/images/creative-paper-kit.png",
   },
 ];
+
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
 
 // =========================================
 // HOME PAGE
@@ -350,6 +367,18 @@ export default function App() {
           <Layout>
             <LoginPage />
           </Layout>
+        }
+      />
+
+      {/* DASHBOARD - LOGIN REQUIRED */}
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Layout>
+              <Dashboard />
+            </Layout>
+          </ProtectedRoute>
         }
       />
 
