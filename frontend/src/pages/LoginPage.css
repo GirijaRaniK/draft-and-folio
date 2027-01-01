@@ -151,28 +151,46 @@
 }
 
 @media (max-width: 768px) {
-  .login-page {
-    min-height: 620px;
-    padding: 30px 18px;
-    justify-content: center;
-    background-size: cover;
-    background-position: center;
-  }
+   .login-page {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
 
-  .login-overlay {
-    margin: 0;
-    max-width: 480px;
-  }
+        min-height: 620px;
+        padding: 30px 18px;
+        justify-content: center;
 
-  /* .login-container {
-    padding: 30px 20px;
-  } */
+        background-size: cover;
+        background-position: center;
+    }
 
-  .register-container {
+    /* Blur only the background image */
+    .login-page::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        background-image: url("/images/register-hero.png");
+        background-size: cover;
+        background-position: center;
+        filter: blur(6px);
+        z-index: -1;
+    }
+
+    .login-overlay {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        max-width: 480px;
+        width: 100%;
+    }
+
+    .login-container {
+        padding: 30px 20px;
         background: rgba(255, 255, 255, 0.42);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
     }
+  
 }
 
 @media (max-width: 480px) {
