@@ -163,6 +163,10 @@
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .register-page {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
         height: auto;
         min-height: 620px;
         padding: 30px 18px;
@@ -172,14 +176,25 @@
         background-position: center;
     }
 
-    .register-overlay {
-        margin: 0;
-        max-width: 480px;
+    /* Blur only the background image */
+    .register-page::before {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        background-image: url("/images/register-hero.png");
+        background-size: cover;
+        background-position: center;
+        filter: blur(6px);
+        z-index: -1;
     }
 
-    /* .register-container {
-        padding: 25px 20px;
-    } */
+    .register-overlay {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        max-width: 480px;
+        width: 100%;
+    }
 
     .register-container {
         background: rgba(255, 255, 255, 0.42);
