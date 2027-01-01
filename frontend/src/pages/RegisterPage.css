@@ -1,24 +1,25 @@
 .register-page {
-  width: 100%;
-  height: 680px;
-  min-height: 680px;
-  padding: 25px 6%;
-  box-sizing: border-box;
+    width: 100%;
+    height: 680px;
+    min-height: 680px;
+    padding: 25px 6%;
+    box-sizing: border-box;
 
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 
-  position: relative;
-  flex-shrink: 0;
+    position: relative;
+    flex-shrink: 0;
 
-  background-color: #172b4d;
-  background-image: url("/images/register-hero.png");
+    background-color: #172b4d;
+    background-image: url("/images/register-hero.png");
 
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+
 /* GLASS FORM */
 .register-overlay {
     width: 100%;
@@ -140,22 +141,22 @@
 }
 
 .register-message {
-  font-size: 14px;
-  margin: 10px 0;
-  text-align: center;
+    font-size: 14px;
+    margin: 10px 0;
+    text-align: center;
 }
 
 .register-message.success {
-  color: #16803c;
+    color: #16803c;
 }
 
 .register-message.error {
-  color: #d93025;
+    color: #d93025;
 }
 
 .register-container button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 
@@ -176,8 +177,14 @@
         max-width: 480px;
     }
 
-    .register-container {
+    /* .register-container {
         padding: 25px 20px;
+    } */
+
+    .register-container {
+        background: rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
     }
 }
 
